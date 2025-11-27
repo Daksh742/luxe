@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE THREADS - Admin Dashboard</title>
+
+    <!-- React, ReactDOM, and Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --hover-border: rgba(255, 255, 255, 0.15);
+            --accent-color: #ffffff;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f8f8;
+            --bg-tertiary: #e8e8e8;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --hover-border: rgba(0, 0, 0, 0.2);
+            --accent-color: #000000;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background 0.3s ease, color 0.3s ease;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            border: 1px solid var(--border-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px 60px;
+            background: var(--bg-primary);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--hover-border);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-trend {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            height: 400px;
+        }
+
+        .section-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* Recent Orders */
+        .orders-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-completed {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .status-cancelled {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1024px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">LUXE ADMIN</div>
+        <ul class="nav-items">
+            <li class="nav-item active" onclick="showSection('dashboard', event)">
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="showSection('orders', event)">
+                <span>Orders</span>
+            </li>
+            <li class="nav-item" onclick="showSection('products', event)">
+                <span>Products</span>
+            </li>
+            <li class="nav-item" onclick="showSection('profile', event)">
+                <span>Profile</span>
+            </li>
+            <li class="nav-item" onclick="logout()">
+                <span style="color: var(--danger)">Logout</span>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <div class="user-profile">
+                <span style="color: var(--text-secondary); font-size: 14px;" id="adminNameDisplay">Admin User</span>
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value" id="revenueDisplay">₹0</div>
+                    <div class="stat-trend trend-up">
+                        <span>↑ 12.5%</span>
+                        <span style="color: var(--text-secondary); margin-left: 5px;">vs last month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Orders</div>
+                    <div class="stat-value" id="ordersDisplay">0</div>
+                    <div class="stat-trend trend-up">
+                        <span>↑ 5.2%</span>
+                        <span style="color: var(--text-secondary); margin-left: 5px;">vs last week</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-value" id="productsDisplay">0</div>
+                    <div class="stat-trend trend-down">
+                        <span>↓ 2.1%</span>
+                        <span style="color: var(--text-secondary); margin-left: 5px;">stock low</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Daily Visitors</div>
+                    <div class="stat-value" id="visitorsDisplay">0</div>
+                    <div class="stat-trend trend-up">
+                        <span>↑ 18.2%</span>
+                        <span style="color: var(--text-secondary); margin-left: 5px;">vs yesterday</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3 class="section-header">Revenue Overview</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="section-header">Sales by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="orders-section">
+                <h3 class="section-header">Recent Orders</h3>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section (Hidden by default) -->
+        <div id="profile-section" style="display: none;">
+            <div class="stat-card" style="max-width: 500px;">
+                <h3 class="section-header">Edit Profile</h3>
+                <form id="profileForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 10px;">Display
+                            Name</label>
+                        <input type="text" id="profileName"
+                            style="width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; color: var(--text-secondary); margin-bottom: 10px;">New
+                            Password</label>
+                        <input type="password" id="profilePassword" placeholder="Leave blank to keep current"
+                            style="width: 100%; padding: 10px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px;">
+                    </div>
+                    <button type="submit"
+                        style="padding: 10px 20px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Save
+                        Changes</button>
+                    <div id="profileMsg" style="margin-top: 10px; font-size: 12px;"></div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="theme-toggle" id="themeToggle">
+        🌙
+    </div>
+
+    <script>
+        // Auth Check
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Load User Data
+        const user = JSON.parse(localStorage.getItem('adminUser') || '{}');
+        document.getElementById('adminNameDisplay').textContent = user.name || 'Admin';
+        document.getElementById('profileName').value = user.name || '';
+
+        // Fetch Dashboard Data
+        async function loadDashboard() {
+            try {
+                const [statsRes, ordersRes] = await Promise.all([
+                    fetch('/api/stats'),
+                    fetch('/api/orders')
+                ]);
+
+                const stats = await statsRes.json();
+                const orders = await ordersRes.json();
+
+                // Update Stats
+                document.getElementById('revenueDisplay').textContent = '₹' + stats.revenue.toLocaleString();
+                document.getElementById('ordersDisplay').textContent = stats.activeOrders;
+                document.getElementById('productsDisplay').textContent = stats.totalProducts;
+                document.getElementById('visitorsDisplay').textContent = stats.dailyVisitors.toLocaleString();
+
+                // Update Orders Table
+                const tbody = document.querySelector('#ordersTable tbody');
+                tbody.innerHTML = orders.map(order => `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.customer}</td>
+                        <td>${order.product}</td>
+                        <td>${order.amount}</td>
+                        <td><span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></td>
+                        <td>${order.date}</td>
+                    </tr>
+                `).join('');
+
+            } catch (err) {
+                console.error("Error loading data:", err);
+            }
+        }
+
+        loadDashboard();
+
+        // Profile Update
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('profileName').value;
+            const password = document.getElementById('profilePassword').value;
+
+            try {
+                const res = await fetch('/api/admin/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('adminUser', JSON.stringify(data.user));
+                    document.getElementById('adminNameDisplay').textContent = data.user.name;
+                    document.getElementById('profileMsg').textContent = "Profile updated!";
+                    document.getElementById('profileMsg').style.color = "var(--success)";
+                } else {
+                    document.getElementById('profileMsg').textContent = data.message || "Failed to update profile.";
+                    document.getElementById('profileMsg').style.color = "var(--danger)";
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('profileMsg').textContent = "An error occurred.";
+                document.getElementById('profileMsg').style.color = "var(--danger)";
+            }
+        });
+
+        // Navigation
+        function showSection(section, event) {
+            document.getElementById('dashboard-section').style.display = section === 'dashboard' ? 'block' : 'none';
+            document.getElementById('profile-section').style.display = section === 'profile' ? 'block' : 'none';
+            document.getElementById('pageTitle').textContent = section.charAt(0).toUpperCase() + section.slice(1);
+
+            // Update active nav
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminUser'); // Clear user data too
+            window.location.href = 'login.html';
+        }
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        let isDark = true;
+
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            themeToggle.textContent = isDark ? '🌙' : '☀️';
+            updateChartsTheme();
+        });
+
+        // Chart.js Configuration
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#999999',
+                        font: { family: 'Inter' }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { color: '#999999' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#999999' }
+                }
+            }
+        };
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue (₹)',
+                    data: [12000, 19000, 15000, 25000, 22000, 30000, 28000],
+                    borderColor: '#ffffff',
+                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: commonOptions
+        });
+
+        // Category Chart
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        const categoryChart = new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Shirts', 'Pants', 'Accessories', 'Shoes'],
+                datasets: [{
+                    data: [35, 25, 20, 20],
+                    backgroundColor: [
+                        '#ffffff',
+                        '#cccccc',
+                        '#999999',
+                        '#666666'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: { display: false }
+            }
+        });
+
+        function updateChartsTheme() {
+            const textColor = isDark ? '#999999' : '#666666';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.1)';
+            const lineColor = isDark ? '#ffffff' : '#000000';
+            const areaColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
+
+            // Update Revenue Chart
+            revenueChart.options.scales.y.grid.color = gridColor;
+            revenueChart.options.scales.y.ticks.color = textColor;
+            revenueChart.options.scales.x.ticks.color = textColor;
+            revenueChart.options.plugins.legend.labels.color = textColor;
+            revenueChart.data.datasets[0].borderColor = lineColor;
+            revenueChart.data.datasets[0].backgroundColor = areaColor;
+            revenueChart.update();
+
+            // Update Category Chart
+            categoryChart.options.plugins.legend.labels.color = textColor;
+            categoryChart.data.datasets[0].backgroundColor = isDark
+                ? ['#ffffff', '#cccccc', '#999999', '#666666']
+                : ['#000000', '#333333', '#666666', '#999999'];
+            categoryChart.update();
+        }
+
+        // GSAP Animations
+        gsap.from(".sidebar", { x: -100, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".stat-card", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 0.2
+        });
+        gsap.from(".chart-container", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.4
+        });
+        gsap.from(".orders-section", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            delay: 0.6
+        });
+
+    </script>
+</body>
+
+</html>
