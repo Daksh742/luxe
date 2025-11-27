@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Deploying LuxeThreads (without Vercel)
 
 This repository is a small Node/Express app that serves the static frontend (`index.html`) and exposes a few mock APIs via `server.js`.
@@ -118,3 +119,7 @@ If you want, I can:
 - Create a `docker-compose.yml` for local development.
 
 Tell me which provider you'd like and I can deploy or provide exact step-by-step commands for that provider.
+=======
+# luxethreads
+idkk
+>>>>>>> 360a9dd448885d343c814d5c227df735c733ccc2
