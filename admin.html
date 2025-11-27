@@ -346,6 +346,11 @@
             <li class="nav-item" onclick="showSection('profile', event)">
                 <span>Profile</span>
             </li>
+            <li class="nav-item">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; width: 100%;">
+                    <span>View Store</span>
+                </a>
+            </li>
             <li class="nav-item" onclick="logout()">
                 <span style="color: var(--danger)">Logout</span>
             </li>
@@ -435,6 +440,65 @@
             </div>
         </div>
 
+        <!-- Orders Section -->
+        <div id="orders-section" style="display: none;">
+            <div class="header">
+                <h2 class="page-title">All Orders</h2>
+                <div class="search-container" style="position: relative; opacity: 1; animation: none;">
+                    <input type="text" class="search-input" placeholder="Search orders..." style="width: 300px;">
+                </div>
+            </div>
+            <div class="orders-section">
+                <div class="table-container">
+                    <table id="allOrdersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products-section" style="display: none;">
+            <div class="header">
+                <h2 class="page-title">Products Inventory</h2>
+                <button
+                    style="padding: 10px 20px; background: var(--text-primary); color: var(--bg-primary); border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">+
+                    Add Product</button>
+            </div>
+            <div class="orders-section">
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <!-- Profile Section (Hidden by default) -->
         <div id="profile-section" style="display: none;">
             <div class="stat-card" style="max-width: 500px;">
@@ -468,6 +532,7 @@
 
     <script>
         // Auth Check
+        const API_BASE = 'http://localhost:3000';
         const token = localStorage.getItem('adminToken');
         if (!token) {
             window.location.href = 'login.html';
@@ -481,13 +546,15 @@
         // Fetch Dashboard Data
         async function loadDashboard() {
             try {
-                const [statsRes, ordersRes] = await Promise.all([
-                    fetch('/api/stats'),
-                    fetch('/api/orders')
+                const [statsRes, ordersRes, productsRes] = await Promise.all([
+                    fetch(`${API_BASE}/api/stats`),
+                    fetch(`${API_BASE}/api/orders`),
+                    fetch(`${API_BASE}/api/products`)
                 ]);
 
                 const stats = await statsRes.json();
                 const orders = await ordersRes.json();
+                const products = await productsRes.json();
 
                 // Update Stats
                 document.getElementById('revenueDisplay').textContent = '₹' + stats.revenue.toLocaleString();
@@ -495,9 +562,9 @@
                 document.getElementById('productsDisplay').textContent = stats.totalProducts;
                 document.getElementById('visitorsDisplay').textContent = stats.dailyVisitors.toLocaleString();
 
-                // Update Orders Table
-                const tbody = document.querySelector('#ordersTable tbody');
-                tbody.innerHTML = orders.map(order => `
+                // Update Recent Orders Table (Dashboard)
+                const recentOrdersTbody = document.querySelector('#ordersTable tbody');
+                recentOrdersTbody.innerHTML = orders.slice(0, 5).map(order => `
                     <tr>
                         <td>${order.id}</td>
                         <td>${order.customer}</td>
@@ -505,6 +572,38 @@
                         <td>${order.amount}</td>
                         <td><span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></td>
                         <td>${order.date}</td>
+                    </tr>
+                `).join('');
+
+                // Update All Orders Table (Orders Section)
+                const allOrdersTbody = document.querySelector('#allOrdersTable tbody');
+                allOrdersTbody.innerHTML = orders.map(order => `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td>${order.customer}</td>
+                        <td>${order.product}</td>
+                        <td>${order.amount}</td>
+                        <td><span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span></td>
+                        <td>${order.date}</td>
+                        <td><button style="background:none; border:none; color:var(--text-secondary); cursor:pointer;">⋮</button></td>
+                    </tr>
+                `).join('');
+
+                // Update Products Table (Products Section)
+                const productsTbody = document.querySelector('#productsTable tbody');
+                productsTbody.innerHTML = products.map(product => `
+                    <tr>
+                        <td>#${product.id}</td>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img src="${product.image}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
+                                ${product.name}
+                            </div>
+                        </td>
+                        <td>${product.category}</td>
+                        <td>₹${product.price}</td>
+                        <td><span class="status-badge ${product.stock === 'In Stock' ? 'status-completed' : product.stock === 'Low Stock' ? 'status-pending' : 'status-cancelled'}">${product.stock}</span></td>
+                        <td><button style="background:none; border:none; color:var(--text-secondary); cursor:pointer;">Edit</button></td>
                     </tr>
                 `).join('');
 
@@ -522,7 +621,7 @@
             const password = document.getElementById('profilePassword').value;
 
             try {
-                const res = await fetch('/api/admin/profile', {
+                const res = await fetch(`${API_BASE}/api/admin/profile`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, password })
@@ -547,6 +646,8 @@
         // Navigation
         function showSection(section, event) {
             document.getElementById('dashboard-section').style.display = section === 'dashboard' ? 'block' : 'none';
+            document.getElementById('orders-section').style.display = section === 'orders' ? 'block' : 'none';
+            document.getElementById('products-section').style.display = section === 'products' ? 'block' : 'none';
             document.getElementById('profile-section').style.display = section === 'profile' ? 'block' : 'none';
             document.getElementById('pageTitle').textContent = section.charAt(0).toUpperCase() + section.slice(1);
 

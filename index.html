@@ -1,17 +1,22 @@
-Here is the complete, single-file code with the **updated product data, images, and prices (between ₹500 - ₹1000)** as requested. I have also updated the **filter logic** to match these new lower prices so the sorting functionality still works correctly.
+Here is the complete, single-file code with the **updated product data, images, and prices (between ₹500 - ₹1000)** as
+requested. I have also updated the **filter logic** to match these new lower prices so the sorting functionality still
+works correctly.
 
 The UI, animations, and all other features remain exactly the same.
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LUXE THREADS - Premium modern clothing for the discerning individual. Shop our curated collection of timeless pieces.">
+    <meta name="description"
+        content="LUXE THREADS - Premium modern clothing for the discerning individual. Shop our curated collection of timeless pieces.">
     <meta name="keywords" content="luxury clothing, premium fashion, modern wardrobe, sustainable fashion">
     <title>LUXE THREADS - Modern Clothing</title>
-    
+
+
     <!-- React, ReactDOM, and Babel -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -19,10 +24,10 @@ The UI, animations, and all other features remain exactly the same.
     <!-- GSAP for advanced animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-        
+
         * {
             margin: 0;
             padding: 0;
@@ -277,9 +282,17 @@ The UI, animations, and all other features remain exactly the same.
             animation: fadeInDown 1s ease forwards;
         }
 
-        .nav-links li:nth-child(1) { animation-delay: 0.3s; }
-        .nav-links li:nth-child(2) { animation-delay: 0.4s; }
-        .nav-links li:nth-child(3) { animation-delay: 0.5s; }
+        .nav-links li:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .nav-links li:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .nav-links li:nth-child(3) {
+            animation-delay: 0.5s;
+        }
 
         .nav-links a {
             color: var(--text-primary);
@@ -361,8 +374,13 @@ The UI, animations, and all other features remain exactly the same.
             animation: fadeInDown 1s ease forwards;
         }
 
-        .nav-icon:nth-child(1) { animation-delay: 0.7s; }
-        .nav-icon:nth-child(2) { animation-delay: 0.8s; }
+        .nav-icon:nth-child(1) {
+            animation-delay: 0.7s;
+        }
+
+        .nav-icon:nth-child(2) {
+            animation-delay: 0.8s;
+        }
 
         .nav-icon:hover {
             transform: scale(1.1);
@@ -447,6 +465,38 @@ The UI, animations, and all other features remain exactly the same.
             letter-spacing: 2px;
         }
 
+        /* Auth Modal */
+        .auth-modal {
+            max-width: 400px !important;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         /* Hero Section */
         .hero {
             height: 100vh;
@@ -483,10 +533,21 @@ The UI, animations, and all other features remain exactly the same.
             filter: grayscale(0.1) brightness(0.8);
         }
 
-        .hero-img:nth-child(1) { animation: imageReveal 1.2s ease forwards 0.2s; }
-        .hero-img:nth-child(2) { animation: imageReveal 1.2s ease forwards 0.4s; }
-        .hero-img:nth-child(3) { animation: imageReveal 1.2s ease forwards 0.6s; }
-        .hero-img:nth-child(4) { animation: imageReveal 1.2s ease forwards 0.8s; }
+        .hero-img:nth-child(1) {
+            animation: imageReveal 1.2s ease forwards 0.2s;
+        }
+
+        .hero-img:nth-child(2) {
+            animation: imageReveal 1.2s ease forwards 0.4s;
+        }
+
+        .hero-img:nth-child(3) {
+            animation: imageReveal 1.2s ease forwards 0.6s;
+        }
+
+        .hero-img:nth-child(4) {
+            animation: imageReveal 1.2s ease forwards 0.8s;
+        }
 
         .hero-img:hover {
             transform: scale(1.08);
@@ -499,11 +560,11 @@ The UI, animations, and all other features remain exactly the same.
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%);
         }
 
         [data-theme="light"] .hero-overlay {
-            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
         }
 
         .hero-content {
@@ -517,7 +578,7 @@ The UI, animations, and all other features remain exactly the same.
             font-weight: 900;
             letter-spacing: 25px;
             margin-bottom: 20px;
-            text-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
             background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -548,7 +609,7 @@ The UI, animations, and all other features remain exactly the same.
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             font-weight: 700;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
             opacity: 0;
@@ -563,7 +624,7 @@ The UI, animations, and all other features remain exactly the same.
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
             transition: left 0.5s ease;
         }
 
@@ -573,7 +634,7 @@ The UI, animations, and all other features remain exactly the same.
 
         .hero-cta:hover {
             transform: translateY(-5px);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
         }
 
         /* Breadcrumbs */
@@ -787,7 +848,7 @@ The UI, animations, and all other features remain exactly the same.
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
             opacity: 0;
             transition: opacity 0.5s ease;
         }
@@ -1292,7 +1353,7 @@ The UI, animations, and all other features remain exactly the same.
             overflow-y: auto;
             position: relative;
             border: 1px solid var(--border-color);
-            box-shadow: 0 30px 100px rgba(0,0,0,0.9);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.9);
             animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             border-radius: 8px;
         }
@@ -1587,7 +1648,7 @@ The UI, animations, and all other features remain exactly the same.
 
         .remove-btn {
             background: transparent;
-            border: 1px solid rgba(255,68,68,0.5);
+            border: 1px solid rgba(255, 68, 68, 0.5);
             color: #ff4444;
             cursor: pointer;
             size: 11px;
@@ -1890,6 +1951,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateY(40px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1901,6 +1963,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateY(-20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1908,8 +1971,13 @@ The UI, animations, and all other features remain exactly the same.
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         @keyframes slideUp {
@@ -1917,6 +1985,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateY(50px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1924,18 +1993,37 @@ The UI, animations, and all other features remain exactly the same.
         }
 
         @keyframes loading {
-            from { width: 0; }
-            to { width: 100%; }
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
         }
 
         @keyframes cartPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
         }
 
         @keyframes imageReveal {
@@ -1943,6 +2031,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: scale(1.2);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -1954,6 +2043,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateY(80px) scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -1965,6 +2055,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateX(-50px);
             }
+
             to {
                 opacity: 1;
                 transform: translateX(0);
@@ -1976,6 +2067,7 @@ The UI, animations, and all other features remain exactly the same.
                 opacity: 0;
                 transform: translateX(50px);
             }
+
             to {
                 opacity: 1;
                 transform: translateX(0);
@@ -1984,7 +2076,9 @@ The UI, animations, and all other features remain exactly the same.
 
         /* Responsive */
         @media (max-width: 1024px) {
-            .contact-grid, .quick-view-grid {
+
+            .contact-grid,
+            .quick-view-grid {
                 grid-template-columns: 1fr;
                 gap: 60px;
             }
@@ -2007,7 +2101,7 @@ The UI, animations, and all other features remain exactly the same.
                 font-size: 70px;
                 letter-spacing: 12px;
             }
-            
+
             .hero-subtitle {
                 font-size: 14px;
                 letter-spacing: 5px;
@@ -2036,7 +2130,9 @@ The UI, animations, and all other features remain exactly the same.
                 display: flex;
             }
 
-            .collection, .about, .contact {
+            .collection,
+            .about,
+            .contact {
                 padding: 80px 30px;
             }
 
@@ -2104,6 +2200,7 @@ The UI, animations, and all other features remain exactly the same.
         }
     </style>
 </head>
+
 <body>
     <!-- Skip Link for Accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -2140,7 +2237,7 @@ The UI, animations, and all other features remain exactly the same.
                 images: [
                     "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",
                     "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80",
-                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80"
+                    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80"
                 ],
                 description: "Heavyweight 100% organic cotton tee with a relaxed boxy fit. Perfect essential for any wardrobe.",
                 sizes: ["S", "M", "L", "XL"],
@@ -2157,11 +2254,11 @@ The UI, animations, and all other features remain exactly the same.
                 id: 2,
                 name: "VINTAGE WASH DENIM",
                 price: 999,
-                image: "https://images.unsplash.com/photo-1542272617-08f086320093?w=800&q=80",
+                image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQDaZq92DKoTwqu-1SI5MucwZ2wQi6XWbtMz_9B0yP5ZQgvQPA0AfRMgecUWWbaxao_zdK5y00_xa1wnLhswMTfRVofa01B_KpH-WizMqPVVaxy_gcHwVey8FiRRRo9ALE0wjrn06Fy9g1Ne2CO&usqp=CAc",
                 images: [
-                    "https://images.unsplash.com/photo-1542272617-08f086320093?w=800&q=80",
+                    "https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=800&q=80",
                     "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80",
-                    "https://images.unsplash.com/photo-1542272617-08f086320093?w=800&q=80"
+                    "https://images.unsplash.com/photo-1475178626620-a4d074967452?w=800&q=80"
                 ],
                 description: "Classic 5-pocket denim jeans with a vintage wash finish. Durable and stylish for everyday wear.",
                 sizes: ["28", "30", "32", "34"],
@@ -2181,7 +2278,7 @@ The UI, animations, and all other features remain exactly the same.
                 images: [
                     "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&q=80",
                     "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&q=80",
-                    "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&q=80"
+                    "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&q=80"
                 ],
                 description: "Lightweight and breathable floral dress perfect for summer outings. Features a flattering silhouette.",
                 sizes: ["XS", "S", "M", "L"],
@@ -2197,11 +2294,11 @@ The UI, animations, and all other features remain exactly the same.
                 id: 4,
                 name: "CLASSIC WHITE SHIRT",
                 price: 799,
-                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80",
+                image: "data:image/webp;base64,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",
                 images: [
                     "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80",
                     "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&q=80",
-                    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80"
+                    "https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=800&q=80"
                 ],
                 description: "A crisp, tailored white shirt made from breathable cotton blend. Essential for formal and casual looks.",
                 sizes: ["S", "M", "L", "XL"],
@@ -2219,7 +2316,7 @@ The UI, animations, and all other features remain exactly the same.
                 images: [
                     "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80",
                     "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80",
-                    "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80"
+                    "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?w=800&q=80"
                 ],
                 description: "Premium fleece hoodie with a modern oversized fit. Keeps you warm and stylish.",
                 sizes: ["S", "M", "L", "XL"],
@@ -2233,11 +2330,11 @@ The UI, animations, and all other features remain exactly the same.
                 id: 6,
                 name: "KNITTED SWEATER",
                 price: 750,
-                image: "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+                image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRFFwuiga9m7IsfJrdOT9RaCoK85O2n9MK6ThCUiQtKVnX2nEiJDS0mgwYD5fYb2E5RgSGb4wbZCcKHhd1zMKgx7CIJfOhD-cve6EtIWWZlzXlK2o5RdZI__zs-lsMR0LFLKQMy8sA&usqp=CAc",
                 images: [
                     "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
                     "https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=800&q=80",
-                    "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80"
+                    "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80"
                 ],
                 description: "Soft knit sweater ideal for layering. Features a comfortable ribbed texture.",
                 sizes: ["S", "M", "L", "XL"],
@@ -2308,6 +2405,10 @@ The UI, animations, and all other features remain exactly the same.
                 pincode: ''
             });
 
+            // Auth Modal State
+            const [showAuthModal, setShowAuthModal] = useState(false);
+            const [authTab, setAuthTab] = useState('login');
+
             // Virtual Try On Modal State
             const [tryOnProduct, setTryOnProduct] = useState(null);
 
@@ -2335,13 +2436,13 @@ The UI, animations, and all other features remain exactly the same.
                 const handleScroll = () => {
                     setScrolled(window.scrollY > 50);
                     setShowBackToTop(window.scrollY > 500);
-                    
+
                     // Update scroll progress bar
                     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
                     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                     const scrolled = (winScroll / height) * 100;
                     document.getElementById('scrollProgress').style.width = scrolled + '%';
-                    
+
                     // Animate elements on scroll
                     const elements = document.querySelectorAll('.section-title, .product-card, .about-content, .stat, .contact-info, .contact-form, .parallax-content');
                     elements.forEach(el => {
@@ -2352,7 +2453,7 @@ The UI, animations, and all other features remain exactly the same.
                         }
                     });
                 };
-                
+
                 window.addEventListener('scroll', handleScroll);
                 handleScroll();
 
@@ -2365,7 +2466,7 @@ The UI, animations, and all other features remain exactly the same.
                 const testimonialInterval = setInterval(() => {
                     setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
                 }, 5000);
-                
+
                 return () => {
                     window.removeEventListener('scroll', handleScroll);
                     clearInterval(testimonialInterval);
@@ -2389,11 +2490,11 @@ The UI, animations, and all other features remain exactly the same.
                 const toast = document.getElementById('toast');
                 const toastIcon = document.getElementById('toastIcon');
                 const toastMessage = document.getElementById('toastMessage');
-                
+
                 toastIcon.textContent = icon;
                 toastMessage.textContent = message;
                 toast.classList.add('show');
-                
+
                 setTimeout(() => {
                     toast.classList.remove('show');
                 }, 3000);
@@ -2414,12 +2515,12 @@ The UI, animations, and all other features remain exactly the same.
 
             const addToCart = (product, size, color) => {
                 const cartItem = { ...product, size, color, selectedImage: product.images[0] };
-                const existing = cart.find(item => 
+                const existing = cart.find(item =>
                     item.id === product.id && item.size === size && item.color === color
                 );
-                
+
                 if (existing) {
-                    setCart(cart.map(item => 
+                    setCart(cart.map(item =>
                         item.id === product.id && item.size === size && item.color === color
                             ? { ...item, quantity: item.quantity + 1 }
                             : item
@@ -2427,7 +2528,7 @@ The UI, animations, and all other features remain exactly the same.
                 } else {
                     setCart([...cart, { ...cartItem, quantity: 1 }]);
                 }
-                
+
                 setQuickViewProduct(null);
                 showToast(`${product.name} added to cart!`, '🛒');
             };
@@ -2443,7 +2544,7 @@ The UI, animations, and all other features remain exactly the same.
             };
 
             const removeFromCart = (productId, size, color) => {
-                setCart(cart.filter(item => 
+                setCart(cart.filter(item =>
                     !(item.id === productId && item.size === size && item.color === color)
                 ));
                 showToast('Item removed from cart', '🗑️');
@@ -2464,7 +2565,7 @@ The UI, animations, and all other features remain exactly the same.
                 setSelectedSize('M');
                 setSelectedColor(0);
                 setSelectedImage(0);
-                
+
                 // Add to recently viewed
                 if (!recentlyViewed.find(p => p.id === product.id)) {
                     setRecentlyViewed([product, ...recentlyViewed.slice(0, 5)]);
@@ -2505,6 +2606,14 @@ The UI, animations, and all other features remain exactly the same.
             };
 
             const nextCheckoutStep = () => {
+                if (checkoutStep === 1) {
+                    const { fullName, email, phone, address, city, state, pincode } = checkoutData;
+                    if (!fullName || !email || !phone || !address || !city || !state || !pincode) {
+                        showToast('Please fill in all details', '⚠️');
+                        return;
+                    }
+                }
+
                 if (checkoutStep < 3) setCheckoutStep(checkoutStep + 1);
             };
 
@@ -2604,22 +2713,22 @@ The UI, animations, and all other features remain exactly the same.
                 };
 
                 return (
-                    <div className="modal active" onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} style={{cursor: isDragging ? 'grabbing' : 'default', zIndex: 10000}}>
-                        <div className="modal-content" style={{maxWidth: '800px', padding: '0', background: 'black', overflow: 'hidden', height: '80vh', display: 'flex', flexDirection: 'column'}}>
-                            <div style={{padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-secondary)', zIndex: 10}}>
-                                <h3 style={{fontFamily: 'Inter', margin: 0, color: 'var(--text-primary)'}}>VIRTUAL MIRROR</h3>
-                                <button onClick={onClose} style={{background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '24px', cursor: 'pointer'}}>&times;</button>
+                    <div className="modal active" onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} style={{ cursor: isDragging ? 'grabbing' : 'default', zIndex: 10000 }}>
+                        <div className="modal-content" style={{ maxWidth: '800px', padding: '0', background: 'black', overflow: 'hidden', height: '80vh', display: 'flex', flexDirection: 'column' }}>
+                            <div style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg-secondary)', zIndex: 10 }}>
+                                <h3 style={{ fontFamily: 'Inter', margin: 0, color: 'var(--text-primary)' }}>VIRTUAL MIRROR</h3>
+                                <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', fontSize: '24px', cursor: 'pointer' }}>&times;</button>
                             </div>
-                            <div style={{position: 'relative', flex: 1, overflow: 'hidden', background: '#111'}}>
-                                <video 
-                                    ref={videoRef} 
-                                    autoPlay 
-                                    playsInline 
-                                    muted 
-                                    style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)'}} 
+                            <div style={{ position: 'relative', flex: 1, overflow: 'hidden', background: '#111' }}>
+                                <video
+                                    ref={videoRef}
+                                    autoPlay
+                                    playsInline
+                                    muted
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }}
                                 />
-                                <img 
-                                    src={product.image} 
+                                <img
+                                    src={product.image}
                                     alt="garment"
                                     onMouseDown={handleMouseDown}
                                     onWheel={handleWheel}
@@ -2631,22 +2740,22 @@ The UI, animations, and all other features remain exactly the same.
                                         transform: `translate(-50%, -50%) scale(${garment.scale})`,
                                         width: '300px',
                                         cursor: 'grab',
-                                        mixBlendMode: 'multiply', 
+                                        mixBlendMode: 'multiply',
                                         filter: 'contrast(1.1) brightness(1.1)',
                                         zIndex: 100
                                     }}
                                 />
-                                <div style={{position: 'absolute', bottom: '20px', left: '0', width: '100%', textAlign: 'center', pointerEvents: 'none'}}>
-                                    <p style={{background: 'rgba(0,0,0,0.6)', color: 'white', display: 'inline-block', padding: '10px 20px', borderRadius: '20px', fontSize: '12px'}}>
+                                <div style={{ position: 'absolute', bottom: '20px', left: '0', width: '100%', textAlign: 'center', pointerEvents: 'none' }}>
+                                    <p style={{ background: 'rgba(0,0,0,0.6)', color: 'white', display: 'inline-block', padding: '10px 20px', borderRadius: '20px', fontSize: '12px' }}>
                                         Drag & Drop to move • Scroll to Resize
                                     </p>
                                 </div>
                             </div>
-                            <div style={{padding: '20px', background: 'var(--bg-secondary)', display: 'flex', gap: '20px', justifyContent: 'center'}}>
-                                <button className="add-to-cart" style={{width: 'auto'}} onClick={() => setGarment({x: window.innerWidth/2, y: window.innerHeight/2, scale: 1})}>
+                            <div style={{ padding: '20px', background: 'var(--bg-secondary)', display: 'flex', gap: '20px', justifyContent: 'center' }}>
+                                <button className="add-to-cart" style={{ width: 'auto' }} onClick={() => setGarment({ x: window.innerWidth / 2, y: window.innerHeight / 2, scale: 1 })}>
                                     Reset Position
                                 </button>
-                                <button className="add-to-cart" style={{width: 'auto', background: '#4CAF50', borderColor: '#4CAF50', color: 'white'}} onClick={() => alert("Snapshot saved to gallery!")}>
+                                <button className="add-to-cart" style={{ width: 'auto', background: '#4CAF50', borderColor: '#4CAF50', color: 'white' }} onClick={() => alert("Snapshot saved to gallery!")}>
                                     Take Photo
                                 </button>
                             </div>
@@ -2663,8 +2772,8 @@ The UI, animations, and all other features remain exactly the same.
                     </div>
 
                     {/* Back to Top */}
-                    <div 
-                        className={`back-to-top ${showBackToTop ? 'visible' : ''}`} 
+                    <div
+                        className={`back-to-top ${showBackToTop ? 'visible' : ''}`}
                         onClick={scrollToTop}
                         role="button"
                         aria-label="Back to top"
@@ -2674,8 +2783,8 @@ The UI, animations, and all other features remain exactly the same.
 
                     {/* Currency Selector */}
                     <div className="currency-selector">
-                        <select 
-                            className="currency-btn" 
+                        <select
+                            className="currency-btn"
                             value={currency}
                             onChange={(e) => setCurrency(e.target.value)}
                             aria-label="Select currency"
@@ -2691,9 +2800,9 @@ The UI, animations, and all other features remain exactly the same.
                         <span className="newsletter-close" onClick={() => setShowNewsletter(false)}>&times;</span>
                         <h3 className="newsletter-title">GET 10% OFF</h3>
                         <p className="newsletter-text">Subscribe to our newsletter and get 10% off your first order!</p>
-                        <input 
-                            type="email" 
-                            className="newsletter-input" 
+                        <input
+                            type="email"
+                            className="newsletter-input"
                             placeholder="Enter your email"
                         />
                         <button className="newsletter-btn" onClick={() => { showToast('Subscribed! Check email for code.', '🎁'); setShowNewsletter(false); }}>
@@ -2703,7 +2812,7 @@ The UI, animations, and all other features remain exactly the same.
 
                     <nav className={scrolled ? 'scrolled' : ''} role="navigation">
                         <div className="logo">LUXE THREADS</div>
-                        
+
                         <div className="nav-center">
                             <ul className="nav-links">
                                 <li><a onClick={() => scrollToSection('collection')}>Collection</a></li>
@@ -2712,9 +2821,9 @@ The UI, animations, and all other features remain exactly the same.
                             </ul>
 
                             <div className="search-container">
-                                <input 
-                                    type="text" 
-                                    className="search-input" 
+                                <input
+                                    type="text"
+                                    className="search-input"
                                     placeholder="Search products..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -2725,6 +2834,9 @@ The UI, animations, and all other features remain exactly the same.
                         </div>
 
                         <div className="nav-icons">
+                            <div className="nav-icon" onClick={() => setShowAuthModal(true)} role="button" aria-label="User account">
+                                👤
+                            </div>
                             <div className="nav-icon" onClick={() => alert('Wishlist')} role="button" aria-label="Wishlist">
                                 ❤️
                                 {wishlist.length > 0 && <span className="wishlist-count">{wishlist.length}</span>}
@@ -2736,7 +2848,7 @@ The UI, animations, and all other features remain exactly the same.
                         </div>
 
                         {/* Mobile Menu Toggle */}
-                        <div 
+                        <div
                             className={`mobile-menu-toggle ${showMobileMenu ? 'active' : ''}`}
                             onClick={() => setShowMobileMenu(!showMobileMenu)}
                         >
@@ -2781,9 +2893,9 @@ The UI, animations, and all other features remain exactly the same.
                     {/* Filter Bar */}
                     <div className="filter-bar">
                         <div className="filter-group">
-                            <label style={{fontSize: '13px', fontWeight: '600'}}>Sort By:</label>
-                            <select 
-                                className="filter-select" 
+                            <label style={{ fontSize: '13px', fontWeight: '600' }}>Sort By:</label>
+                            <select
+                                className="filter-select"
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
                                 aria-label="Sort products"
@@ -2796,9 +2908,9 @@ The UI, animations, and all other features remain exactly the same.
                         </div>
 
                         <div className="filter-group">
-                            <label style={{fontSize: '13px', fontWeight: '600'}}>Price Range:</label>
-                            <select 
-                                className="filter-select" 
+                            <label style={{ fontSize: '13px', fontWeight: '600' }}>Price Range:</label>
+                            <select
+                                className="filter-select"
                                 value={filterPrice}
                                 onChange={(e) => setFilterPrice(e.target.value)}
                                 aria-label="Filter by price"
@@ -2816,13 +2928,13 @@ The UI, animations, and all other features remain exactly the same.
                         <h2 className="section-title">COLLECTION</h2>
                         <div className="products-grid">
                             {filteredProducts.map((product, index) => (
-                                <div 
-                                    key={product.id} 
+                                <div
+                                    key={product.id}
                                     className="product-card"
-                                    style={{transitionDelay: `${index * 0.1}s`}}
+                                    style={{ transitionDelay: `${index * 0.1}s` }}
                                 >
                                     {/* Wishlist Heart */}
-                                    <div 
+                                    <div
                                         className={`wishlist-heart ${wishlist.includes(product.id) ? 'active' : ''}`}
                                         onClick={() => toggleWishlist(product.id)}
                                         role="button"
@@ -2839,14 +2951,14 @@ The UI, animations, and all other features remain exactly the same.
                                     </div>
 
                                     <div className="product-image-wrapper">
-                                        <img 
-                                            src={product.image} 
-                                            alt={product.name} 
+                                        <img
+                                            src={product.image}
+                                            alt={product.name}
                                             className="product-image"
                                             loading="lazy"
                                         />
                                         <div className="product-overlay"></div>
-                                        <button 
+                                        <button
                                             className="quick-view-btn"
                                             onClick={() => openQuickView(product)}
                                         >
@@ -2860,7 +2972,7 @@ The UI, animations, and all other features remain exactly the same.
                                         </div>
                                         <h3 className="product-name">{product.name}</h3>
                                         <p className="product-price">{convertPrice(product.price)}</p>
-                                        <button 
+                                        <button
                                             className="add-to-cart"
                                             onClick={() => openQuickView(product)}
                                             disabled={product.stock === 'out-of-stock'}
@@ -2885,7 +2997,7 @@ The UI, animations, and all other features remain exactly the same.
                                             <div className="product-info">
                                                 <h3 className="product-name">{product.name}</h3>
                                                 <p className="product-price">{convertPrice(product.price)}</p>
-                                                <button 
+                                                <button
                                                     className="add-to-cart"
                                                     onClick={() => openQuickView(product)}
                                                 >
@@ -2902,10 +3014,10 @@ The UI, animations, and all other features remain exactly the same.
                     {/* Testimonials Carousel */}
                     <section className="testimonials">
                         <h2 className="section-title visible">WHAT CLIENTS SAY</h2>
-                        <div style={{overflow: 'hidden', maxWidth: '800px', margin: '0 auto'}}>
-                            <div 
+                        <div style={{ overflow: 'hidden', maxWidth: '800px', margin: '0 auto' }}>
+                            <div
                                 className="testimonial-slider"
-                                style={{transform: `translateX(-${currentTestimonial * 440}px)`}}
+                                style={{ transform: `translateX(-${currentTestimonial * 440}px)` }}
                             >
                                 {testimonials.map((testimonial, index) => (
                                     <div key={index} className="testimonial-card">
@@ -2917,7 +3029,7 @@ The UI, animations, and all other features remain exactly the same.
                         </div>
                         <div className="slider-dots">
                             {testimonials.map((_, index) => (
-                                <div 
+                                <div
                                     key={index}
                                     className={`slider-dot ${currentTestimonial === index ? 'active' : ''}`}
                                     onClick={() => setCurrentTestimonial(index)}
@@ -2931,9 +3043,9 @@ The UI, animations, and all other features remain exactly the same.
                         <div className="about-content">
                             <h2 className="section-title">PHILOSOPHY</h2>
                             <p className="about-text">
-                                A multi-awarded fashion house crafting timeless, 
-                                minimalist pieces for the modern individual. 
-                                Each garment is a statement of refined elegance 
+                                A multi-awarded fashion house crafting timeless,
+                                minimalist pieces for the modern individual.
+                                Each garment is a statement of refined elegance
                                 and uncompromising quality.
                             </p>
                             <div className="about-stats">
@@ -2941,11 +3053,11 @@ The UI, animations, and all other features remain exactly the same.
                                     <div className="stat-number">15+</div>
                                     <div className="stat-label">Years Excellence</div>
                                 </div>
-                                <div className="stat" style={{transitionDelay: '0.2s'}}>
+                                <div className="stat" style={{ transitionDelay: '0.2s' }}>
                                     <div className="stat-number">50K+</div>
                                     <div className="stat-label">Happy Clients</div>
                                 </div>
-                                <div className="stat" style={{transitionDelay: '0.4s'}}>
+                                <div className="stat" style={{ transitionDelay: '0.4s' }}>
                                     <div className="stat-number">100%</div>
                                     <div className="stat-label">Sustainable</div>
                                 </div>
@@ -2975,7 +3087,7 @@ The UI, animations, and all other features remain exactly the same.
                                     <div className="contact-detail">
                                         <div className="contact-detail-label">Address</div>
                                         <div className="contact-detail-value">
-                                            123 Fashion Avenue<br/>
+                                            123 Fashion Avenue<br />
                                             Mumbai, India 400001
                                         </div>
                                     </div>
@@ -2989,10 +3101,10 @@ The UI, animations, and all other features remain exactly the same.
                                 <div className="contact-form">
                                     <form onSubmit={handleSubmit}>
                                         <div className="form-group">
-                                            <input 
-                                                type="text" 
+                                            <input
+                                                type="text"
                                                 name="name"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="YOUR NAME"
                                                 value={formData.name}
                                                 onChange={handleFormChange}
@@ -3001,10 +3113,10 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <input 
-                                                type="email" 
+                                            <input
+                                                type="email"
                                                 name="email"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="YOUR EMAIL"
                                                 value={formData.email}
                                                 onChange={handleFormChange}
@@ -3013,9 +3125,9 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <textarea 
+                                            <textarea
                                                 name="message"
-                                                className="form-textarea" 
+                                                className="form-textarea"
                                                 placeholder="YOUR MESSAGE"
                                                 value={formData.message}
                                                 onChange={handleFormChange}
@@ -3033,8 +3145,47 @@ The UI, animations, and all other features remain exactly the same.
                     </section>
 
                     {/* Footer */}
+                    {/* Auth Modal */}
+                    <div className={`modal auth-modal-container ${showAuthModal ? 'active' : ''}`} role="dialog" aria-modal="true">
+                        <div className="modal-content auth-modal">
+                            <span className="modal-close" onClick={() => setShowAuthModal(false)} role="button" aria-label="Close">&times;</span>
+                            <div className="auth-tabs">
+                                <div className={`auth-tab ${authTab === 'login' ? 'active' : ''}`} onClick={() => setAuthTab('login')}>LOGIN</div>
+                                <div className={`auth-tab ${authTab === 'signup' ? 'active' : ''}`} onClick={() => setAuthTab('signup')}>SIGN UP</div>
+                            </div>
+
+                            {authTab === 'login' ? (
+                                <form className="auth-form" onSubmit={(e) => { e.preventDefault(); setShowAuthModal(false); showToast('Logged in successfully!'); }}>
+                                    <div className="form-group">
+                                        <input type="email" className="form-input" placeholder="Email" required />
+                                    </div>
+                                    <div className="form-group">
+                                        <input type="password" className="form-input" placeholder="Password" required />
+                                    </div>
+                                    <button type="submit" className="submit-btn">LOGIN</button>
+                                    <p style={{ textAlign: 'center', fontSize: '12px', color: 'var(--text-secondary)', cursor: 'pointer' }}>Forgot Password?</p>
+                                </form>
+                            ) : (
+                                <form className="auth-form" onSubmit={(e) => { e.preventDefault(); setShowAuthModal(false); showToast('Account created successfully!'); }}>
+                                    <div className="form-group">
+                                        <input type="text" className="form-input" placeholder="Full Name" required />
+                                    </div>
+                                    <div className="form-group">
+                                        <input type="email" className="form-input" placeholder="Email" required />
+                                    </div>
+                                    <div className="form-group">
+                                        <input type="password" className="form-input" placeholder="Password" required />
+                                    </div>
+                                    <button type="submit" className="submit-btn">CREATE ACCOUNT</button>
+                                </form>
+                            )}
+                        </div>
+                    </div>
+
                     <footer className="footer" role="contentinfo">
-                        <p className="footer-text">© 2025 Luxe Threads. All Rights Reserved.</p>
+                        <p className="footer-text">
+                            © 2025 Luxe Threads. All Rights Reserved. | <a href="login.html" style={{ color: 'var(--text-secondary)', textDecoration: 'none', marginLeft: '10px' }}>Admin Login</a>
+                        </p>
                     </footer>
 
                     {/* Quick View Modal */}
@@ -3044,14 +3195,14 @@ The UI, animations, and all other features remain exactly the same.
                                 <span className="modal-close" onClick={() => setQuickViewProduct(null)} role="button" aria-label="Close">&times;</span>
                                 <div className="quick-view-grid">
                                     <div className="quick-view-gallery">
-                                        <img 
-                                            src={quickViewProduct.images[selectedImage]} 
-                                            alt={quickViewProduct.name} 
+                                        <img
+                                            src={quickViewProduct.images[selectedImage]}
+                                            alt={quickViewProduct.name}
                                             className="quick-view-main-image"
                                         />
                                         <div className="quick-view-thumbnails">
                                             {quickViewProduct.images.map((img, index) => (
-                                                <img 
+                                                <img
                                                     key={index}
                                                     src={img}
                                                     alt={`${quickViewProduct.name} ${index + 1}`}
@@ -3063,26 +3214,26 @@ The UI, animations, and all other features remain exactly the same.
                                     </div>
                                     <div className="quick-view-details">
                                         <h2>{quickViewProduct.name}</h2>
-                                        <div style={{display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px'}}>
-                                            <span className="stars" style={{color: '#FFD700', fontSize: '18px'}}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '20px' }}>
+                                            <span className="stars" style={{ color: '#FFD700', fontSize: '18px' }}>
                                                 {'★'.repeat(Math.round(quickViewProduct.rating))}
                                             </span>
-                                            <span style={{color: 'var(--text-secondary)', fontSize: '14px'}}>
+                                            <span style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
                                                 {quickViewProduct.rating} ({quickViewProduct.reviewCount} reviews)
                                             </span>
                                         </div>
                                         <p className="quick-view-price">{convertPrice(quickViewProduct.price)}</p>
                                         <p className="quick-view-description">{quickViewProduct.description}</p>
-                                        
+
                                         {/* Color Selector */}
                                         <div className="color-selector">
                                             <div className="selector-label">Select Color</div>
                                             <div className="color-options">
                                                 {quickViewProduct.colors.map((color, index) => (
-                                                    <div 
+                                                    <div
                                                         key={index}
                                                         className={`color-option ${selectedColor === index ? 'selected' : ''}`}
-                                                        style={{background: color}}
+                                                        style={{ background: color }}
                                                         onClick={() => setSelectedColor(index)}
                                                         role="button"
                                                         aria-label={`Select color ${index + 1}`}
@@ -3096,7 +3247,7 @@ The UI, animations, and all other features remain exactly the same.
                                             <div className="selector-label">Select Size</div>
                                             <div className="size-options">
                                                 {quickViewProduct.sizes.map(size => (
-                                                    <div 
+                                                    <div
                                                         key={size}
                                                         className={`size-option ${selectedSize === size ? 'selected' : ''}`}
                                                         onClick={() => setSelectedSize(size)}
@@ -3112,20 +3263,20 @@ The UI, animations, and all other features remain exactly the same.
                                             </a>
                                         </div>
 
-                                        <button 
+                                        <button
                                             className="add-to-cart"
                                             onClick={() => addToCart(quickViewProduct, selectedSize, quickViewProduct.colors[selectedColor])}
-                                            style={{width: '100%'}}
+                                            style={{ width: '100%' }}
                                             disabled={quickViewProduct.stock === 'out-of-stock'}
                                         >
                                             {quickViewProduct.stock === 'out-of-stock' ? 'Out of Stock' : `Add to Cart - Size ${selectedSize}`}
                                         </button>
 
                                         {/* Virtual Try-On Button */}
-                                        <button 
+                                        <button
                                             className="add-to-cart"
                                             onClick={() => setTryOnProduct(quickViewProduct)}
-                                            style={{width: '100%', marginTop: '15px', borderStyle: 'dashed'}}
+                                            style={{ width: '100%', marginTop: '15px', borderStyle: 'dashed' }}
                                         >
                                             📷 VIRTUAL TRY-ON
                                         </button>
@@ -3133,7 +3284,7 @@ The UI, animations, and all other features remain exactly the same.
                                         {/* Reviews Preview */}
                                         {quickViewProduct.reviews.length > 0 && (
                                             <div className="reviews-preview">
-                                                <h4 style={{fontSize: '18px', fontWeight: '700', marginBottom: '20px'}}>
+                                                <h4 style={{ fontSize: '18px', fontWeight: '700', marginBottom: '20px' }}>
                                                     Customer Reviews
                                                 </h4>
                                                 {quickViewProduct.reviews.map((review, index) => (
@@ -3142,7 +3293,7 @@ The UI, animations, and all other features remain exactly the same.
                                                             <span className="reviewer-name">{review.name}</span>
                                                             <span className="review-date">{review.date}</span>
                                                         </div>
-                                                        <div style={{color: '#FFD700', fontSize: '14px', marginBottom: '8px'}}>
+                                                        <div style={{ color: '#FFD700', fontSize: '14px', marginBottom: '8px' }}>
                                                             {'★'.repeat(review.rating)}
                                                         </div>
                                                         <p className="review-text">{review.text}</p>
@@ -3158,9 +3309,9 @@ The UI, animations, and all other features remain exactly the same.
 
                     {/* Virtual Try-On Modal */}
                     {tryOnProduct && (
-                        <VirtualTryOn 
-                            product={tryOnProduct} 
-                            onClose={() => setTryOnProduct(null)} 
+                        <VirtualTryOn
+                            product={tryOnProduct}
+                            onClose={() => setTryOnProduct(null)}
                         />
                     )}
 
@@ -3168,26 +3319,26 @@ The UI, animations, and all other features remain exactly the same.
                     <div className={`modal ${showCart ? 'active' : ''}`} role="dialog" aria-modal="true">
                         <div className="modal-content">
                             <span className="modal-close" onClick={() => setShowCart(false)} role="button" aria-label="Close">&times;</span>
-                            <h2 className="section-title" style={{fontSize: '45px', marginBottom: '50px'}}>YOUR CART</h2>
-                            
+                            <h2 className="section-title" style={{ fontSize: '45px', marginBottom: '50px' }}>YOUR CART</h2>
+
                             {cart.length === 0 ? (
-                                <p style={{textAlign: 'center', fontSize: '18px', opacity: 0.6, padding: '40px 0'}}>
+                                <p style={{ textAlign: 'center', fontSize: '18px', opacity: 0.6, padding: '40px 0' }}>
                                     Your cart is empty
                                 </p>
                             ) : (
                                 <>
                                     {cart.map((item) => (
                                         <div key={`${item.id}-${item.size}-${item.color}`} className="cart-item">
-                                            <img 
-                                                src={item.selectedImage} 
+                                            <img
+                                                src={item.selectedImage}
                                                 alt={item.name}
                                                 className="cart-item-image"
                                             />
                                             <div className="cart-item-details">
                                                 <div className="cart-item-name">{item.name}</div>
                                                 <div className="cart-item-meta">
-                                                    Size: {item.size} | Color: 
-                                                    <span 
+                                                    Size: {item.size} | Color:
+                                                    <span
                                                         style={{
                                                             display: 'inline-block',
                                                             width: '15px',
@@ -3201,17 +3352,17 @@ The UI, animations, and all other features remain exactly the same.
                                                     ></span>
                                                 </div>
                                                 <div className="quantity-selector">
-                                                    <button 
+                                                    <button
                                                         className="qty-btn"
                                                         onClick={() => updateQuantity(item.id, item.size, item.color, -1)}
                                                         aria-label="Decrease quantity"
                                                     >
                                                         −
                                                     </button>
-                                                    <span style={{minWidth: '30px', textAlign: 'center', fontWeight: '700'}}>
+                                                    <span style={{ minWidth: '30px', textAlign: 'center', fontWeight: '700' }}>
                                                         {item.quantity}
                                                     </span>
-                                                    <button 
+                                                    <button
                                                         className="qty-btn"
                                                         onClick={() => updateQuantity(item.id, item.size, item.color, 1)}
                                                         aria-label="Increase quantity"
@@ -3224,7 +3375,7 @@ The UI, animations, and all other features remain exactly the same.
                                                 <div className="item-price">
                                                     {convertPrice(item.price * item.quantity)}
                                                 </div>
-                                                <button 
+                                                <button
                                                     className="remove-btn"
                                                     onClick={() => removeFromCart(item.id, item.size, item.color)}
                                                     aria-label="Remove item"
@@ -3237,8 +3388,8 @@ The UI, animations, and all other features remain exactly the same.
 
                                     {/* Promo Code */}
                                     <div className="promo-code">
-                                        <input 
-                                            type="text" 
+                                        <input
+                                            type="text"
                                             className="promo-input"
                                             placeholder="Promo code (try LUXE10 or LUXE20)"
                                             value={promoCode}
@@ -3256,7 +3407,7 @@ The UI, animations, and all other features remain exactly the same.
                                             <span>{convertPrice(cartSubtotal)}</span>
                                         </div>
                                         {discount > 0 && (
-                                            <div className="summary-row" style={{color: '#4CAF50'}}>
+                                            <div className="summary-row" style={{ color: '#4CAF50' }}>
                                                 <span>Discount ({discount * 100}%):</span>
                                                 <span>-{convertPrice(cartDiscount)}</span>
                                             </div>
@@ -3283,7 +3434,7 @@ The UI, animations, and all other features remain exactly the same.
                     <div className={`modal checkout-modal ${showCheckout ? 'active' : ''}`} role="dialog" aria-modal="true">
                         <div className="modal-content">
                             <span className="modal-close" onClick={() => setShowCheckout(false)} role="button" aria-label="Close">&times;</span>
-                            
+
                             {/* Checkout Steps */}
                             <div className="checkout-steps">
                                 <div className={`checkout-step ${checkoutStep >= 1 ? 'active' : ''} ${checkoutStep > 1 ? 'completed' : ''}`}>
@@ -3304,14 +3455,14 @@ The UI, animations, and all other features remain exactly the same.
                                 {/* Step 1: Address */}
                                 {checkoutStep === 1 && (
                                     <div>
-                                        <h3 style={{fontSize: '28px', fontWeight: '800', marginBottom: '30px'}}>
+                                        <h3 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '30px' }}>
                                             Shipping Address
                                         </h3>
                                         <div className="form-group">
-                                            <input 
-                                                type="text" 
+                                            <input
+                                                type="text"
                                                 name="fullName"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="Full Name"
                                                 value={checkoutData.fullName}
                                                 onChange={handleCheckoutChange}
@@ -3319,10 +3470,10 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <input 
-                                                type="email" 
+                                            <input
+                                                type="email"
                                                 name="email"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="Email Address"
                                                 value={checkoutData.email}
                                                 onChange={handleCheckoutChange}
@@ -3330,10 +3481,10 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <input 
-                                                type="tel" 
+                                            <input
+                                                type="tel"
                                                 name="phone"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="Phone Number (+91)"
                                                 value={checkoutData.phone}
                                                 onChange={handleCheckoutChange}
@@ -3341,30 +3492,30 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <input 
-                                                type="text" 
+                                            <input
+                                                type="text"
                                                 name="address"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="Street Address"
                                                 value={checkoutData.address}
                                                 onChange={handleCheckoutChange}
                                                 required
                                             />
                                         </div>
-                                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px'}}>
-                                            <input 
-                                                type="text" 
+                                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+                                            <input
+                                                type="text"
                                                 name="city"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="City"
                                                 value={checkoutData.city}
                                                 onChange={handleCheckoutChange}
                                                 required
                                             />
-                                            <input 
-                                                type="text" 
+                                            <input
+                                                type="text"
                                                 name="state"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="State"
                                                 value={checkoutData.state}
                                                 onChange={handleCheckoutChange}
@@ -3372,10 +3523,10 @@ The UI, animations, and all other features remain exactly the same.
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <input 
-                                                type="text" 
+                                            <input
+                                                type="text"
                                                 name="pincode"
-                                                className="form-input" 
+                                                className="form-input"
                                                 placeholder="PIN Code"
                                                 value={checkoutData.pincode}
                                                 onChange={handleCheckoutChange}
@@ -3389,11 +3540,11 @@ The UI, animations, and all other features remain exactly the same.
                                 {/* Step 2: Payment */}
                                 {checkoutStep === 2 && (
                                     <div>
-                                        <h3 style={{fontSize: '28px', fontWeight: '800', marginBottom: '30px'}}>
+                                        <h3 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '30px' }}>
                                             Payment Method
                                         </h3>
                                         <div className="payment-methods">
-                                            <div 
+                                            <div
                                                 className={`payment-method ${paymentMethod === 'upi' ? 'selected' : ''}`}
                                                 onClick={() => setPaymentMethod('upi')}
                                             >
@@ -3404,7 +3555,7 @@ The UI, animations, and all other features remain exactly the same.
                                                 </div>
                                             </div>
 
-                                            <div 
+                                            <div
                                                 className={`payment-method ${paymentMethod === 'card' ? 'selected' : ''}`}
                                                 onClick={() => setPaymentMethod('card')}
                                             >
@@ -3415,7 +3566,7 @@ The UI, animations, and all other features remain exactly the same.
                                                 </div>
                                             </div>
 
-                                            <div 
+                                            <div
                                                 className={`payment-method ${paymentMethod === 'netbanking' ? 'selected' : ''}`}
                                                 onClick={() => setPaymentMethod('netbanking')}
                                             >
@@ -3426,7 +3577,7 @@ The UI, animations, and all other features remain exactly the same.
                                                 </div>
                                             </div>
 
-                                            <div 
+                                            <div
                                                 className={`payment-method ${paymentMethod === 'cod' ? 'selected' : ''}`}
                                                 onClick={() => setPaymentMethod('cod')}
                                             >
@@ -3441,29 +3592,29 @@ The UI, animations, and all other features remain exactly the same.
                                         {paymentMethod === 'card' && (
                                             <div className="card-form">
                                                 <div className="form-group">
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         className="form-input"
                                                         placeholder="Card Number"
                                                         maxLength="16"
                                                     />
                                                 </div>
                                                 <div className="form-group">
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         className="form-input"
                                                         placeholder="Cardholder Name"
                                                     />
                                                 </div>
-                                                <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px'}}>
-                                                    <input 
-                                                        type="text" 
+                                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+                                                    <input
+                                                        type="text"
                                                         className="form-input"
                                                         placeholder="MM/YY"
                                                         maxLength="5"
                                                     />
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         className="form-input"
                                                         placeholder="CVV"
                                                         maxLength="3"
@@ -3475,8 +3626,8 @@ The UI, animations, and all other features remain exactly the same.
                                         {paymentMethod === 'upi' && (
                                             <div className="card-form">
                                                 <div className="form-group">
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         className="form-input"
                                                         placeholder="Enter UPI ID (example@upi)"
                                                     />
@@ -3489,24 +3640,24 @@ The UI, animations, and all other features remain exactly the same.
                                 {/* Step 3: Review */}
                                 {checkoutStep === 3 && (
                                     <div>
-                                        <h3 style={{fontSize: '28px', fontWeight: '800', marginBottom: '30px'}}>
+                                        <h3 style={{ fontSize: '28px', fontWeight: '800', marginBottom: '30px' }}>
                                             Order Summary
                                         </h3>
-                                        
-                                        <div style={{background: 'var(--bg-secondary)', padding: '25px', borderRadius: '8px', marginBottom: '25px'}}>
-                                            <h4 style={{fontSize: '16px', fontWeight: '700', marginBottom: '15px'}}>
+
+                                        <div style={{ background: 'var(--bg-secondary)', padding: '25px', borderRadius: '8px', marginBottom: '25px' }}>
+                                            <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '15px' }}>
                                                 Shipping Address
                                             </h4>
-                                            <p style={{fontSize: '14px', lineHeight: '1.8', color: 'var(--text-secondary)'}}>
-                                                {checkoutData.fullName}<br/>
-                                                {checkoutData.address}<br/>
-                                                {checkoutData.city}, {checkoutData.state} - {checkoutData.pincode}<br/>
+                                            <p style={{ fontSize: '14px', lineHeight: '1.8', color: 'var(--text-secondary)' }}>
+                                                {checkoutData.fullName}<br />
+                                                {checkoutData.address}<br />
+                                                {checkoutData.city}, {checkoutData.state} - {checkoutData.pincode}<br />
                                                 Phone: {checkoutData.phone}
                                             </p>
                                         </div>
 
-                                        <div style={{background: 'var(--bg-secondary)', padding: '25px', borderRadius: '8px', marginBottom: '25px'}}>
-                                            <h4 style={{fontSize: '16px', fontWeight: '700', marginBottom: '15px'}}>
+                                        <div style={{ background: 'var(--bg-secondary)', padding: '25px', borderRadius: '8px', marginBottom: '25px' }}>
+                                            <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '15px' }}>
                                                 Order Items ({cart.length})
                                             </h4>
                                             {cart.map((item) => (
@@ -3517,7 +3668,7 @@ The UI, animations, and all other features remain exactly the same.
                                                     fontSize: '14px'
                                                 }}>
                                                     <span>{item.name} (Size: {item.size}) x{item.quantity}</span>
-                                                    <span style={{fontWeight: '700'}}>{convertPrice(item.price * item.quantity)}</span>
+                                                    <span style={{ fontWeight: '700' }}>{convertPrice(item.price * item.quantity)}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -3528,7 +3679,7 @@ The UI, animations, and all other features remain exactly the same.
                                                 <span>{convertPrice(cartSubtotal)}</span>
                                             </div>
                                             {discount > 0 && (
-                                                <div className="summary-row" style={{color: '#4CAF50'}}>
+                                                <div className="summary-row" style={{ color: '#4CAF50' }}>
                                                     <span>Discount:</span>
                                                     <span>-{convertPrice(cartDiscount)}</span>
                                                 </div>
@@ -3570,8 +3721,8 @@ The UI, animations, and all other features remain exactly the same.
                     <div className={`modal size-guide-modal ${showSizeGuide ? 'active' : ''}`} role="dialog" aria-modal="true">
                         <div className="modal-content">
                             <span className="modal-close" onClick={() => setShowSizeGuide(false)} role="button" aria-label="Close">&times;</span>
-                            <h2 style={{fontSize: '35px', fontWeight: '900', marginBottom: '30px'}}>SIZE GUIDE</h2>
-                            
+                            <h2 style={{ fontSize: '35px', fontWeight: '900', marginBottom: '30px' }}>SIZE GUIDE</h2>
+
                             <table className="size-chart">
                                 <thead>
                                     <tr>
@@ -3609,12 +3760,12 @@ The UI, animations, and all other features remain exactly the same.
                                 </tbody>
                             </table>
 
-                            <p style={{marginTop: '30px', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.8'}}>
-                                <strong>Measuring Tips:</strong><br/>
-                                • Chest: Measure around the fullest part<br/>
-                                • Waist: Measure around the natural waistline<br/>
-                                • Hips: Measure around the fullest part<br/>
-                                <br/>
+                            <p style={{ marginTop: '30px', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.8' }}>
+                                <strong>Measuring Tips:</strong><br />
+                                • Chest: Measure around the fullest part<br />
+                                • Waist: Measure around the natural waistline<br />
+                                • Hips: Measure around the fullest part<br />
+                                <br />
                                 <em>All measurements are approximate. For best fit, refer to individual product details.</em>
                             </p>
                         </div>
@@ -3626,4 +3777,5 @@ The UI, animations, and all other features remain exactly the same.
         ReactDOM.render(<App />, document.getElementById('root'));
     </script>
 </body>
+
 </html>
